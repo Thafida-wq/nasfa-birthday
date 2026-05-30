@@ -172,10 +172,93 @@ Happiest Birthdayyy Constant 😘❤️✨
     </div>
 
 </div>
-    <script src="script.js"></script>
+    <script>
+document.addEventListener("DOMContentLoaded", function () {
 
-</body>
+    function sayYes(){
+        document.getElementById("firstPage").classList.add("hidden");
+        document.getElementById("secondPage").classList.remove("hidden");
+        document.getElementById("bgMusic").play();
+    }
+
+    function sayNo(){
+        alert("Shut up 😡🎀 You ARE the diva. Now click YES.");
+    }
+
+    function moveButton(){
+        let button = document.getElementById("noButton");
+        let x = Math.random() * 250;
+        let y = Math.random() * 250;
+        button.style.position = "absolute";
+        button.style.left = x + "px";
+        button.style.top = y + "px";
+    }
+
+    function nextSurprise(){
+        document.getElementById("secondPage").classList.add("hidden");
+        document.getElementById("thirdPage").classList.remove("hidden");
+        startCountdown();
+    }
+
+    function startCountdown(){
+        let countdown = document.getElementById("countdownText");
+        let seconds = 5;
+
+        let timer = setInterval(function(){
+            countdown.innerHTML = "Celebration begins in " + seconds + " 🎀";
+            seconds--;
+
+            if(seconds < 0){
+                clearInterval(timer);
+                countdown.innerHTML = "🎉 IT'S PARTY TIME 🎉";
+            }
+        },1000);
+    }
+
+    function showCake(){
+        document.getElementById("thirdPage").classList.add("hidden");
+        document.getElementById("cakePage").classList.remove("hidden");
+    }
+
+    function cutCake(){
+        document.getElementById("confetti").classList.remove("hidden");
+
+        setTimeout(function(){
+            document.getElementById("cakePage").classList.add("hidden");
+            document.getElementById("memoryPage").classList.remove("hidden");
+        },1500);
+    }
+
+    function openLetter(){
+        document.getElementById("memoryPage").classList.add("hidden");
+        document.getElementById("letterPage").classList.remove("hidden");
+    }
+
+    function showLetter(){
+        let envelope = document.getElementById("envelopeImage");
+        envelope.classList.add("opened");
+
+        let letter = document.getElementById("letterContent");
+        letter.classList.remove("hidden");
+
+        setTimeout(function(){
+            letter.classList.add("show");
+        },200);
+    }
+
+    window.sayYes = sayYes;
+    window.sayNo = sayNo;
+    window.moveButton = moveButton;
+    window.nextSurprise = nextSurprise;
+    window.showCake = showCake;
+    window.cutCake = cutCake;
+    window.openLetter = openLetter;
+    window.showLetter = showLetter;
+
+});
+</script>
 <audio id="bgMusic" loop>
     <source src="song.mp3" type="audio/mpeg">
 </audio>
+</body>
 </html>
